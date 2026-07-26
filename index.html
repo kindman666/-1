@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0,viewport-fit=cover">
+    <meta name="theme-color" content="#2c3e50">
+    <meta name="description" content="陈弈翰 - 金融工程专业个人简历">
+    <title>陈弈翰 · 简历</title>
+    <style>
+        :root {
+            --bg:#f0f2f5;
+            --surface:#ffffff;
+            --text:#1e293b;
+            --text2:#475569;
+            --text3:#94a3b8;
+            --primary:#1e3a5f;
+            --primary-light:#e8ecf1;
+            --accent:#c89d4b;
+            --accent-light:#faf6ef;
+            --border:#e2e8f0;
+            --shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.02);
+            --shadow-lg:0 4px 16px rgba(0,0,0,.06),0 2px 4px rgba(0,0,0,.03);
+            --radius-sm:10px;
+            --radius:16px;
+            --radius-lg:22px;
+            --nav-h:56px;
+            --font:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
+            --tap-min:44px;
+            --transition:0.2s cubic-bezier(0.4,0,0.2,1);
+        }
+        [data-theme="dark"] {
+            --bg:#0f172a;
+            --surface:#1a2332;
+            --text:#e2e8f0;
+            --text2:#a0b4c8;
+            --text3:#6b7f95;
+            --primary:#6b8cce;
+            --primary-light:#1a2740;
+            --accent:#d4a94e;
+            --accent-light:#2a2210;
+            --border:#263348;
+            --shadow:0 1px 3px rgba(0,0,0,.2);
+            --shadow-lg:0 4px 16px rgba(0,0,0,.3);
+        }
+        @media(prefers-color-scheme:dark){
+            :root:not([data-theme="light"]){
+                --bg:#0f172a;
+                --surface:#1a2332;
+                --text:#e2e8f0;
+                --text2:#a0b4c8;
+                --text3:#6b7f95;
+                --primary:#6b8cce;
+                --primary-light:#1a2740;
+                --accent:#d4a94e;
+                --accent-light:#2a2210;
+                --border:#263348;
+            }
+        }
+        @media(prefers-reduced-motion:reduce){
+            *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+        }
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h);-webkit-tap-highlight-color:transparent}
+        @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+        body{
+            font-family:var(--font);
+            background:var(--bg);
+            color:var(--text);
+            line-height:1.65;
+            -webkit-font-smoothing:antialiased;
+            min-height:100vh;
+            transition:background var(--transition),color var(--transition);
+            padding-bottom:env(safe-area-inset-bottom,0);
+            background-image:radial-gradient(ellipse at 15% 10%,rgba(30,58,95,.03) 0%,transparent 55%),
+                              radial-gradient(ellipse at 80% 60%,rgba(200,157,75,.025) 0%,transparent 50%);
+            background-attachment:fixed;
+        }
+        .nav{
+            position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);
+            background:var(--surface);border-bottom:1px solid var(--border);
+            box-shadow:var(--shadow);display:flex;align-items:center;padding:0 14px;gap:6px;
+            backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+            background:color-mix(in srgb,var(--surface) 92%,transparent);
+            transition:background var(--transition),border-color var(--transition);
+        }
+        .nav-brand{
+            font-weight:700;font-size:1.05rem;color:var(--primary);
+            letter-spacing:-.02em;text-decoration:none;margin-right:auto;
+            min-height:var(--tap-min);display:flex;align-items:center;padding:0 4px;
+        }
+        .nav-links{display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+        .nav-links::-webkit-scrollbar{display:none}
+        .nav-links a{
+            text-decoration:none;color:var(--text2);font-size:.82rem;font-weight:500;
+            padding:8px 12px;border-radius:18px;white-space:nowrap;
+            min-height:var(--tap-min);display:flex;align-items:center;
+            transition:color var(--transition),background var(--transition);letter-spacing:-.01em;
+        }
+        .nav-links a:active,.nav-links a:hover{color:var(--primary);background:var(--primary-light)}
+        .nav-actions{display:flex;gap:4px;align-items:center;flex-shrink:0;margin-left:2px}
+        .nav-btn{
+            width:var(--tap-min);height:var(--tap-min);border-radius:50%;
+            border:1px solid var(--border);background:var(--surface);cursor:pointer;
+            display:flex;align-items:center;justify-content:center;
+            color:var(--text2);transition:all var(--transition);flex-shrink:0;
+            -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+        }
+        .nav-btn:active{background:var(--primary-light);color:var(--primary);border-color:var(--primary)}
+        .nav-btn svg{width:18px;height:18px;pointer-events:none}
+        @media(min-width:641px){
+            .nav{padding:0 24px}
+            .nav-links a{font-size:.85rem;padding:9px 14px}
+        }
+
+        .main{max-width:680px;margin:var(--nav-h) auto 0;padding:20px 14px 48px}
+        @media(min-width:641px){.main{padding:28px 20px 56px}}
+
+        .hero{
+            background:var(--surface);border-radius:var(--radius-lg);padding:32px 20px;
+            margin-bottom:20px;box-shadow:var(--shadow-lg);border:1px solid var(--border);
+            position:relative;overflow:hidden;transition:background var(--transition),box-shadow var(--transition);
+        }
+        .hero::after{
+            content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;
+            border-radius:50%;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);
+            opacity:.07;pointer-events:none;
+        }
+        .hero-content{position:relative;z-index:1}
+        .hero-name{font-size:2.2rem;font-weight:800;letter-spacing:-.03em;color:var(--text);line-height:1.15;margin-bottom:6px}
+        .hero-name span{color:var(--primary)}
+        .hero-title{font-size:.88rem;color:var(--accent);font-weight:600;letter-spacing:.02em;margin-bottom:10px;text-transform:uppercase}
+        .hero-subtitle{font-size:.9rem;color:var(--text2);margin-bottom:14px;line-height:1.5;max-width:480px}
+        .hero-badges{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+        .badge{
+            display:inline-flex;align-items:center;gap:4px;padding:6px 13px;border-radius:16px;
+            font-size:.78rem;font-weight:500;letter-spacing:-.01em;
+            min-height:var(--tap-min);align-items:center;cursor:default;
+        }
+        .badge-fill{background:var(--primary-light);color:var(--primary)}
+        .badge-line{background:transparent;border:1.5px solid var(--accent);color:var(--accent)}
+        .badge-ghost{background:transparent;border:1.5px solid var(--border);color:var(--text2)}
+        .hero-actions{display:flex;flex-wrap:wrap;gap:8px}
+        .btn{
+            display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border-radius:22px;
+            font-size:.84rem;font-weight:600;letter-spacing:-.01em;cursor:pointer;
+            text-decoration:none;transition:all var(--transition);border:none;font-family:inherit;
+            white-space:nowrap;min-height:var(--tap-min);touch-action:manipulation;
+            -webkit-tap-highlight-color:transparent;
+        }
+        .btn-solid{background:var(--primary);color:#fff;box-shadow:0 2px 8px rgba(30,58,95,.25)}
+        .btn-solid:active{background:#15273f;transform:scale(.97)}
+        .btn-ghost{background:var(--surface);color:var(--primary);border:1.5px solid var(--primary)}
+        .btn-ghost:active{background:var(--primary-light);transform:scale(.97)}
+        .btn svg{width:16px;height:16px;flex-shrink:0}
+        @media(min-width:641px){
+            .hero{padding:44px 36px;border-radius:var(--radius-lg)}
+            .hero-name{font-size:2.6rem}
+            .hero-subtitle{font-size:.95rem}
+            .badge{font-size:.8rem;padding:7px 14px}
+            .btn{font-size:.86rem;padding:12px 20px}
+        }
+
+        .section{margin-bottom:20px}
+        .section-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+        .section-icon{
+            width:34px;height:34px;border-radius:9px;background:var(--primary-light);
+            display:flex;align-items:center;justify-content:center;flex-shrink:0;
+        }
+        .section-icon svg{width:17px;height:17px;color:var(--primary)}
+        .section-title{font-size:1.15rem;font-weight:700;letter-spacing:-.02em;color:var(--text)}
+        @media(min-width:641px){.section-title{font-size:1.25rem}}
+
+        .card{
+            background:var(--surface);border-radius:var(--radius);padding:18px 16px;
+            box-shadow:var(--shadow);border:1px solid var(--border);transition:all var(--transition);
+            margin-bottom:12px;
+        }
+        .card:last-child{margin-bottom:0}
+        .card:active{box-shadow:var(--shadow-lg);border-color:var(--primary)}
+        .card h3{font-size:.92rem;font-weight:700;color:var(--text);margin-bottom:6px;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+        .card h3 .tag{font-size:.7rem;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--accent-light);color:var(--accent);text-transform:uppercase}
+        .card p{font-size:.82rem;color:var(--text2);line-height:1.55;margin-bottom:4px}
+        .card .meta{font-size:.74rem;color:var(--text3);margin-bottom:6px}
+        .card ul{list-style:none;padding:0;margin-top:4px}
+        .card ul li{font-size:.8rem;color:var(--text2);padding:3px 0 3px 16px;position:relative;line-height:1.5}
+        .card ul li::before{content:'▸';position:absolute;left:0;color:var(--accent);font-size:.7rem;top:4px}
+        .skill-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+        .skill-tag{
+            font-size:.76rem;font-weight:500;padding:5px 11px;border-radius:14px;
+            background:var(--primary-light);color:var(--primary);
+            letter-spacing:-.01em;white-space:nowrap;
+        }
+        .cert-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+        .cert-item{
+            font-size:.78rem;color:var(--accent);background:var(--accent-light);
+            padding:4px 12px;border-radius:12px;font-weight:500;
+        }
+
+        .footer{
+            text-align:center;padding:24px 16px;color:var(--text3);font-size:.74rem;
+            border-top:1px solid var(--border);margin-top:12px;letter-spacing:-.01em;
+        }
+
+        .top-btn{
+            position:fixed;bottom:20px;right:16px;z-index:90;width:var(--tap-min);height:var(--tap-min);
+            border-radius:50%;background:var(--primary);color:#fff;border:none;cursor:pointer;
+            box-shadow:0 4px 14px rgba(30,58,95,.35);display:flex;align-items:center;justify-content:center;
+            opacity:0;pointer-events:none;transform:translateY(10px);transition:all var(--transition);
+            touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+        }
+        .top-btn.on{opacity:1;pointer-events:auto;transform:translateY(0)}
+        .top-btn:active{transform:scale(.92);background:#15273f}
+        .top-btn svg{width:20px;height:20px}
+        @media(min-width:641px){.top-btn{bottom:28px;right:24px}}
+
+        .toast{
+            position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(16px);
+            background:var(--text);color:var(--bg);padding:10px 20px;border-radius:20px;
+            font-size:.8rem;font-weight:500;z-index:200;opacity:0;pointer-events:none;
+            transition:all .25s;box-shadow:0 6px 20px rgba(0,0,0,.15);white-space:nowrap;
+        }
+        .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+        @media print{
+            @page{margin:1.2cm;size:A4}
+            body{background:#fff!important;color:#1e293b!important;font-size:10pt}
+            .nav,.top-btn,.toast,.nav-actions,.hero::after{display:none!important}
+            .main{margin-top:0!important;max-width:100%!important;padding:0!important}
+            .hero{box-shadow:none!important;border:1px solid #ddd!important;padding:20px!important;margin-bottom:12px!important;border-radius:8px!important}
+            .hero-name{font-size:1.4rem!important}
+            .card{box-shadow:none!important;border:1px solid #ddd!important;border-radius:6px!important;page-break-inside:avoid}
+            .card:active{box-shadow:none!important}
+            .btn,.badge{background:#f5f5f5!important;color:#333!important;border:1px solid #ccc!important;box-shadow:none!important}
+            .footer{border-top:1px solid #ddd!important}
+            [data-theme="dark"] body,[data-theme="dark"] *{background:#fff!important;color:#1e293b!important;border-color:#ddd!important}
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav" aria-label="导航">
+        <a href="#hero" class="nav-brand">陈弈翰</a>
+        <div class="nav-links">
+            <a href="#education">教育</a>
+            <a href="#experience">经历</a>
+            <a href="#projects">项目</a>
+            <a href="#skills">技能</a>
+        </div>
+        <div class="nav-actions">
+            <button class="nav-btn" id="themeToggle" aria-label="切换深色模式">
+                <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <button class="nav-btn" id="printBtn" aria-label="打印">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 12H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main">
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <h1 class="hero-name">陈弈翰</h1>
+                <div class="hero-title">金融工程 · 潜力新人</div>
+                <p class="hero-subtitle">
+                    云南财经大学金融工程准大一新生。具备扎实的数学与逻辑基础，对数据科学及量化分析充满热情，已在机器学习、项目管理等领域展现出超越同龄人的实践能力与自驱力。
+                </p>
+                <div class="hero-badges">
+                    <span class="badge badge-fill">📍 福建</span>
+                    <span class="badge badge-line">🐍 Python 数据分析</span>
+                    <span class="badge badge-ghost">📊 机器学习实战</span>
+                    <span class="badge badge-ghost">🇬🇧 英语流利</span>
+                </div>
+                <div class="hero-actions">
+                    <button class="btn btn-solid" id="copyEmail">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+                        复制邮箱
+                    </button>
+                    <a class="btn btn-ghost" href="tel:19726167580">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        致电
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="education">
+            <div class="section-head">
+                <div class="section-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                </div>
+                <h2 class="section-title">教育背景</h2>
+            </div>
+            <div class="card">
+                <h3>🎓 云南财经大学 · 金融工程 <span class="tag">本科</span></h3>
+                <p class="meta">2026年9月 – 预计2030年6月</p>
+                <p>即将系统学习高等数学、概率统计、Python程序设计、金融工程学、衍生品定价等核心课程。目标GPA 3.8+，计划大一通过证券/基金从业资格，大二启动CFA一级备考。</p>
+            </div>
+        </section>
+
+        <section class="section" id="experience">
+            <div class="section-head">
+                <div class="section-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <h2 class="section-title">实践经历</h2>
+            </div>
+            <div class="card">
+                <h3>📋 毕业典礼统筹组长 <span class="tag">领导力</span></h3>
+                <p class="meta">高中毕业典礼筹备委员会 · 2026年5月 – 6月</p>
+                <ul>
+                    <li>组建并带领8人核心团队，在紧迫时间内完成物料、节目、宣传三条线并行推进，全部节点提前完成。</li>
+                    <li>成功对接5家校外赞助商，获得价值约8000元的物资支持，实现活动零超支。</li>
+                    <li>策划“时光胶囊”“教师视频”等创意环节，现场参与超300人，满意度达95%，被市级教育公众号转载报道。</li>
+                    <li>统筹12个班级的毕业纪念册制作，收集1200+照片与留言，成品错误率低于1%。</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>📚 自主学习与习惯养成 <span class="tag">自律</span></h3>
+                <p class="meta">2025年9月 – 至今</p>
+                <ul>
+                    <li>连续300+天每日英语听力训练，涵盖The Economist、BBC等原版材料，累计超过600小时，语感与商务英语水平显著提升。</li>
+                    <li>自学完成Coursera密歇根大学“Python for Everybody”专项课程（5门），获得官方证书，并将Python应用于后续数据分析项目。</li>
+                    <li>参与线上英文辩论社群，完成8场正式比赛，2次获最佳辩手，逻辑表达与即时应变能力突出。</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section" id="projects">
+            <div class="section-head">
+                <div class="section-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <h2 class="section-title">项目作品</h2>
+            </div>
+            <div class="card">
+                <h3>🚢 泰坦尼克号生存预测分析 <span class="tag">机器学习</span></h3>
+                <p class="meta">个人项目 · 2026年7月 – 至今</p>
+                <ul>
+                    <li>基于Kaggle经典数据集，独立完成数据清洗、特征工程、模型调参与评估的全流程，处理891条乘客记录、15维特征。</li>
+                    <li>通过对比多种插补方案与衍生特征构建，最终随机森林模型测试准确率达83%，AUC 0.87，较基准模型提升约9个百分点。</li>
+                    <li>使用Matplotlib/Seaborn生成14张专业图表，撰写1800字分析报告，代码与文档已上传GitHub。</li>
+                </ul>
+                <div class="skill-tags">
+                    <span class="skill-tag">Python</span><span class="skill-tag">Pandas</span><span class="skill-tag">Scikit-learn</span><span class="skill-tag">数据可视化</span><span class="skill-tag">Kaggle</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="skills">
+            <div class="section-head">
+                <div class="section-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                </div>
+                <h2 class="section-title">技能与证书</h2>
+            </div>
+            <div class="card">
+                <h3>💻 技术能力</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Python</span><span class="skill-tag">数据分析</span><span class="skill-tag">机器学习基础</span>
+                    <span class="skill-tag">SQL基础</span><span class="skill-tag">Excel高级应用</span>
+                    <span class="skill-tag">金融入门</span><span class="skill-tag">英语CET-4目标600+</span>
+                </div>
+            </div>
+            <div class="card">
+                <h3>🏆 获奖与证书</h3>
+                <div class="cert-list">
+                    <span class="cert-item">数学奥林匹克省级三等奖</span>
+                    <span class="cert-item">市级英语演讲比赛二等奖</span>
+                    <span class="cert-item">校优秀学生干部</span>
+                    <span class="cert-item">Coursera Python专项证书×5</span>
+                    <span class="cert-item">驾驶证C1</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 陈弈翰 · 持续精进，追求卓越</p>
+    </footer>
+
+    <button class="top-btn" id="topBtn" aria-label="返回顶部">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <div class="toast" id="toast" aria-live="polite"></div>
+
+    <script>
+        (function(){
+            var html=document.documentElement;
+            var themeBtn=document.getElementById('themeToggle');
+            var iconSun=document.getElementById('iconSun');
+            var iconMoon=document.getElementById('iconMoon');
+            var stored=null;
+            try{stored=localStorage.getItem('cv-theme')}catch(e){}
+            function apply(t){
+                if(t==='dark'){html.setAttribute('data-theme','dark');html.removeAttribute('data-theme-light');iconSun.style.display='none';iconMoon.style.display='block'}
+                else if(t==='light'){html.setAttribute('data-theme','light');html.removeAttribute('data-theme');iconSun.style.display='block';iconMoon.style.display='none'}
+                else{html.removeAttribute('data-theme');html.removeAttribute('data-theme-light');iconSun.style.display='block';iconMoon.style.display='none'}
+            }
+            if(stored)apply(stored);else apply(null);
+            themeBtn.addEventListener('click',function(){
+                var cur=html.getAttribute('data-theme');
+                if(cur==='dark'){apply('light');try{localStorage.setItem('cv-theme','light')}catch(e){}}
+                else if(cur==='light'){apply('dark');try{localStorage.setItem('cv-theme','dark')}catch(e){}}
+                else{var m=window.matchMedia('(prefers-color-scheme:dark)').matches;apply(m?'light':'dark');try{localStorage.setItem('cv-theme',m?'light':'dark')}catch(e){}}
+            });
+            window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){
+                if(!stored)apply(null);
+            });
+
+            var copyBtn=document.getElementById('copyEmail');
+            var toast=document.getElementById('toast');
+            var toastId;
+            function showToast(m){toast.textContent=m;toast.classList.add('show');clearTimeout(toastId);toastId=setTimeout(function(){toast.classList.remove('show')},1800)}
+            copyBtn.addEventListener('click',function(){
+                var email='2773952887@qq.com';
+                if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(email).then(function(){showToast('✅ 已复制：'+email)}).catch(function(){fallback(email)})}
+                else fallback(email);
+            });
+            function fallback(t){
+                var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.left='-9999px';document.body.appendChild(ta);ta.focus();ta.select();
+                try{document.execCommand('copy');showToast('✅ 已复制：'+t)}catch(e){showToast('⚠ 复制失败，请手动记录')}
+                document.body.removeChild(ta);
+            }
+
+            document.getElementById('printBtn').addEventListener('click',function(){window.print()});
+
+            var topBtn=document.getElementById('topBtn');
+            var ticking=false;
+            function checkScroll(){
+                if(!ticking){requestAnimationFrame(function(){topBtn.classList.toggle('on',window.scrollY>400);ticking=false});ticking=true}
+            }
+            window.addEventListener('scroll',checkScroll,{passive:true});
+            topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+            checkScroll();
+        })();
+    </script>
+</body>
+</html>
